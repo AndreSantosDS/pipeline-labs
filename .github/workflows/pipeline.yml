@@ -1,45 +1,36 @@
-name: "Estrutura de Diretórios e Arquivos"
+name: Hello GitHub Actions
 
-on: 
+on:
   push:
-    branches: [ main ]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
-env:
-  NODE_VERSION: 18.x
-
 jobs:
-  demonstrando-estrutura:
-    name: "Demonstrando Estrutura Básica"
+  hello-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: "Checkout do Código"
+      - name: Checkout Código
         uses: actions/checkout@v4
 
-      - name: "Mostrar estrutura .github/workflows"
-        run: |
-          echo " == ESTRUTURA DE DIRETÓRIOS E ARQUIVOS .github/workflows == "
-          ls -la .github/workflows
-          echo ""
-          echo "Total de workflows: $(ls -1 .github/workflows | wc -l)"
+      - name: Executar Hello World
+        run: echo "Hello, GitHub Actions!"
 
-      - name: "Elementos obrigatórios do workflow"
+      - name: Mostrar informações do sistema
         run: |
-          echo " == ELEMENTOS OBRIGATÓRIOS DO WORKFLOW == "
-          echo "1. name: Nome do Workflow"
-          echo "2. on: Evento que dispara o Workflow"
-          echo "3. jobs: Conjunto de tarefas a serem executadas"
-          echo "4. runs-on: Ambiente onde o job será executado"
-          echo "5. steps: Passos individuais dentro de cada job"
-          echo ""
-          echo "Total de elementos obrigatórios: 5"
+          echo "Sistema Operacional: ${{ runner.os }}"
+          echo "Diretório atual: ${pwd}"
+          echo "Data atual: ${date}"
+          echo "Usuário: ${whoami}"
 
-      - name: "Variáveis de Ambiente"
+      - name: Listar arquivos no repositório
+        run: ls -la
+
+      - name: Comandos múltiplos 
         run: |
-          echo " == VARIÁVEIS DE AMBIENTE == "
-          echo "Variáveis env: $NODE_VERSION"
-          echo "1. NODE_VERSION: Versão do Node.js a ser utilizada"
-          echo "2. contextos: Acesso a informações do workflow, job, runner,etc."
-          echo ""
-          echo "Total de variáveis de ambiente: 2"
+          echo "Este é o lab 01 do curso de GitHub Actions"
+          echo "Workflow executado com sucesso!"
+          echo "Pronto para os próximos desafios!"
+        
